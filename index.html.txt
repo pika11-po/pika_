@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIKA | LOADING DATA...</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #0f0; /* أخضر مصفوفة */
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #matrix-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .ui-box {
+            position: relative;
+            z-index: 10;
+            border: 1px solid #0f0;
+            padding: 30px;
+            background: rgba(0, 20, 0, 0.9);
+            box-shadow: 0 0 20px #0f0;
+            max-width: 80%;
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 4px;
+            background: #0f0;
+            margin-top: 15px;
+            box-shadow: 0 0 10px #0f0;
+        }
+
+        .log-stream {
+            font-size: 10px;
+            height: 100px;
+            overflow: hidden;
+            margin-top: 20px;
+            text-align: left;
+            color: #0a0;
+        }
+
+        .btn-access {
+            background: none;
+            border: 2px solid #0f0;
+            color: #0f0;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-access:hover {
+            background: #0f0;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="ui-box" id="main-box">
+        <h2 id="status-text">تم رصد اتصال غير آمن...</h2>
+        <div class="log-stream" id="log"></div>
+        <div class="loading-bar" id="bar"></div>
+        <button class="btn-access" onclick="startInvasion()">محاولة الهروب</button>
+    </div>
+
+    <script>
+        // تأثير Matrix في الخلفية
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "PIKA01010101";
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0f0";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+
+        // تدفق سجلات وهمية مرعبة
+        const log = document.getElementById('log');
+        const phrases = [
+            "جاري استخراج عنوان IP...",
+            "تحليل الموقع الجغرافي...",
+            "الوصول إلى سجل التصفح...",
+            "رصد بصمة الجهاز...",
+            "تم تفعيل بروتوكول PIKA...",
+            "محاولة تجاوز جدار الحماية..."
+        ];
+
+        let i = 0;
+        function addLog() {
+            const p = document.createElement('div');
+            p.innerText = "> " + phrases[Math.floor(Math.random() * phrases.length)];
+            log.prepend(p);
+        }
+        setInterval(addLog, 400);
+
+        function startInvasion() {
+            // اهتزاز الهاتف (يعمل على أجهزة Android)
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 500]);
+
+            const bar = document.getElementById('bar');
+            const status = document.getElementById('status-text');
+            let width = 0;
+            
+            status.innerText = "جاري تجميد النظام...";
+            
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    // صدمة بصرية نهائية
+                    document.body.style.backgroundColor = "#fff";
+                    setTimeout(() => {
+                        window.location.href = "https://www.instagram.com/pi___ka_";
+                    }, 200);
+                } else {
+                    width += 2;
+                    bar.style.width = width + '%';
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
